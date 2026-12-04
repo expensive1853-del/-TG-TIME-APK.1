@@ -1,5 +1,48 @@
-# TG TIME
+name: Build TG TIME APK
 
-TG TIME Android App
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
 
-Automatic study reminders and timetable management.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract Android project ZIP
+        run: |
+          unzip -o TG_TIME_Complete_Project.zip -d extracted-project
+          test -f extracted-project/TGTIME-Android/settings.gradle.kts
+          test -f extracted-project/TGTIME-Android/app/build.gradle.kts
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        working-directory: extracted-project/TGTIME-Android
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tg-time-debug-apk
+          path: extracted-project/TGTIME-Android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          
