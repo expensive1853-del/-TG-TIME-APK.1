@@ -1,4 +1,4 @@
-name: Build TG TIME APK
+ name: Build TG TIME APK
 
 on:
   workflow_dispatch:
