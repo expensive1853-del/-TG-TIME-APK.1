@@ -16,7 +16,7 @@ jobs:
 
       - name: Extract Android project ZIP
         run: |
-          unzip -o TG_TIME_Complete_Project.zip -d extracted-project
+          unzip -o TG_TIME_Complete_Project_JVM17.zip -d extracted-project
           test -f extracted-project/TGTIME-Android/settings.gradle.kts
           test -f extracted-project/TGTIME-Android/app/build.gradle.kts
 
